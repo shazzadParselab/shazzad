@@ -1,0 +1,57 @@
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./db.sqlite"
+}
+
+model Division {
+  id              Int        @id @default(autoincrement())
+  slug            String     @unique
+  districts       District[] 
+
+  name_en         String     @unique
+  name_bn         String     @unique
+  title_en        String?
+  title_bn        String?
+  subtitle_en     String?
+  subtitle_bn     String?
+  description_en  String?
+  description_bn  String?
+}
+
+model District {
+  id              Int        @id @default(autoincrement())
+  slug            String 
+  division_id      Int
+  division        Division   @relation(fields: [division_id], references: [id])
+  sub_districts    SubDistrict[]
+
+  name_en         String?
+  name_bn         String?
+  title_en        String?
+  title_bn        String?
+  subtitle_en     String?
+  subtitle_bn     String?
+  description_en  String?
+  description_bn  String?
+}
+
+model SubDistrict {
+  id              Int        @id @default(autoincrement())
+  slug            String 
+  district_id      Int
+  district        District   @relation(fields: [district_id], references: [id])
+
+  name_en         String?
+  name_bn         String?
+  title_en        String?
+  title_bn        String?
+  subtitle_en     String?
+  subtitle_bn     String?
+  description_en  String?
+  description_bn  String?
+}
